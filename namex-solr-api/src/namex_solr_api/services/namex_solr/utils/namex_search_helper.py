@@ -262,7 +262,7 @@ def build_identity_descriptive_boosts(
     if sound_query:
         boosts.append({"term_clauses": [sound_query], "boost": IDENTITY_DESCRIPTIVE_BOOST})
     if described_sound:
-        boosts.append({"term_clauses": [described_sound], "boost": IDENTITY_FULL_BOOST})
+        boosts.append({"term_clauses": [described_sound], "boost": IDENTITY_DESCRIPTIVE_BOOST, "constant_score": True})
     words = pattern_search_terms(distinctive, descriptive)
     if 2 <= len(words) <= _MAX_PATTERN_WORDS:  # noqa: PLR2004
         boosts.append({

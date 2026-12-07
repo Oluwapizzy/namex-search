@@ -148,5 +148,6 @@ def test_boosts_are_added_to_the_one_query():
     )
     assert sound == {"term_clauses": [first_word_sound], "boost": 10_000}
     assert described_sound["term_clauses"] == [f"({first_word_sound}) AND (t:bar OR syn:bar)"]
+    assert format_full_query_boost(described_sound).endswith(")^=10000)")  # flat, below "starts with KLASSY"
     assert format_full_query_boost(word_order) == '(name_q:"klassy bar"~4^10000)'
     assert word_order["field"] == NameField.NAME_Q
